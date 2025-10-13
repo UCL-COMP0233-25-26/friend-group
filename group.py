@@ -106,13 +106,13 @@ def summarise(group=my_group):
     max_age(group=group)
 
     # 2. average number of relations
-    average_relations(group=my_group)
+    average_relations(group=group)
 
     # 3. maximum age of people in the group that have at least one relation
-    max_age_enhanced(group=my_group)
+    max_age_enhanced(group=group)
 
     # 4. maximum age of people in the group that have at least one friend
-    max_age_friends(group=my_group)
+    max_age_friends(group=group)
 
 
 summarise(group=my_group)
