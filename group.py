@@ -2,4 +2,54 @@
 
 # Your code to go here...
 
-my_group =
+my_group = {
+    'Jill' : {
+        'connections' : {
+            'friends' : ['Zalika'],
+            'partner' : ['John'],
+            'cousins' : [],
+            'landlord_tenant' : []
+        },
+        'occupation' : ['biologist'],
+        'age' : 26
+    },
+    'John' : {
+        'connections' : {
+            'friends': [],
+            'partner' : ['Jill'],
+            'cousins' : [],
+            'landlord_tenant' : []
+        },
+        'occupation' : ['writer'],
+        'age' : 27
+    },
+    'Zalika' : {
+        'connections' : {
+            'friends' : ['Jill'],
+            'partner' : [],
+            'cousins' : [],
+            'landlord_tenant' : []
+
+        },
+        'occupation' : ['artist'],
+        'age' : 28
+    },
+    'Nash' : {
+        'connections' : {
+            'friends' : [],
+            'partner' : [],
+            'cousins' : ['John'],
+            'landlord_tenant' : ['Zalika']        
+        },
+        'occupation' : ['chef'],
+        'age' : 34
+    },
+}
+
+def info_update_relationship(group_name, person_1, person_2, relationship_type):
+    group_name[person_1]['connections'][relationship_type].append(person_2)
+    group_name[person_2]['connections'][relationship_type].append(person_1)
+    return None
+
+info_update_relationship(my_group, 'Jill', 'Nash', 'friends')
+print(my_group)
