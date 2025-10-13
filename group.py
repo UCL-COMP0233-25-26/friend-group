@@ -33,3 +33,25 @@ people = {
 
 #- Does it assume that connections are always reciprocal (e.g. if A is B's friend, does Bautomatically consider A a friend too?)
 #no, connections are one-way and reciprocity is not enforced.
+
+
+def forget(person1, person2):
+    return
+
+def add_person(name, age, job = None, relations = None):
+    if name in people:
+        print(f"{name} already exists in the group.")
+        return
+
+    people[name] = {
+        "age": age,
+        "job": job,
+        "connections": relations.copy() if relations else {}
+    }
+
+def average_age():
+    if len(people) == 0:
+        return 0
+    total_age = sum(person["age"] for person in people.values())
+    return total_age / len(people)
+    
