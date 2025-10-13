@@ -9,3 +9,12 @@ class Group:
 
     self.add_person(self,name, age, job):
 
+    self.add_connection(self, name1, name2, connection):
+        connection_type = {}
+
+
+
+
+
+# classwork_grp = Group(initial_group)
+# classwork_grp.add_person(name,age,job)
