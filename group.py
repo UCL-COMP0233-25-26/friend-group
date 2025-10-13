@@ -10,21 +10,21 @@ group = {
         "age": 18,
         "job": "model",
         "connections": {
-            "friend": ["yijunzhi"],
+            "friend": ["yijunzhi, xinruisu"],
         }
     },
     "Yijunzhi": {
-        "age": 88,
+        "age": 188,
         "job": "security",
         "connections": {
-            "friend": ["xinruisu"]
+            "friend": ["xinruisu, chenchen"]
         }
     },
     "xinruisu": {
-        "age": 58,
+        "age": 18,
         "job": "Writer",
         "connections": {
-            "cousin": ["yijunzhi"]
+            "cousin": ["yijunzhi, chenchen"]
         }
     }
 }
