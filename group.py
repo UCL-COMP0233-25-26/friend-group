@@ -2,4 +2,7 @@
 
 # Your code to go here...
 
-my_group =
+my_group = [
+    {"name": "Jill", "age": 30, "job": "New York"},
+    {"name": "Zalika", "age": 25, "job": "Los Angeles"}
+]
