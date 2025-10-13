@@ -35,13 +35,13 @@ def forget(person1, person2):
     """
     Removes the connection between two people in the group.
     """
-    # 如果 person1 存在
+    
     if person1 in group:
         for relation, people in group[person1]["connections"].items():
             if person2 in people:
                 people.remove(person2)
 
-    # 如果 person2 存在（关系可能不是对称的）
+   
     if person2 in group:
         for relation, people in group[person2]["connections"].items():
             if person1 in people:
@@ -51,7 +51,6 @@ def forget(person1, person2):
 def add_person(name, age, job=None, relations=None):
     """
     Adds a new person to the group.
-    relations 应该是一个 dict，例如：
     {"friend": ["Jill"], "colleague": ["John"]}
     """
     if relations is None:
