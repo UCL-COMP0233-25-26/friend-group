@@ -94,6 +94,102 @@ def find_nonreciprocal(group: Dict[PersonID, Dict]) -> List[Tuple[PersonID, Pers
     return nonreciprocal
 
 
+def forget(group: Dict[PersonID, Dict], a: PersonID, b: PersonID) -> bool:
+    """Remove any connections between `a` and `b` in `group`.
+
+    This removes tuples where the other party equals the target (e.g.
+    removes all (b, relation) entries from a's connections and all
+    (a, relation) entries from b's connections).
+
+    Returns True if any connection was removed, False otherwise.
+    """
+    removed = False
+    if a not in group or b not in group:
+        return False
+
+    # Remove entries in a's connections that point to b
+    a_conns = group.get(a, {}).get("connections", [])
+    new_a_conns = [(other, rel) for (other, rel) in a_conns if other != b]
+    if len(new_a_conns) != len(a_conns):
+        group[a]["connections"] = new_a_conns
+        removed = True
+
+    # Remove entries in b's connections that point to a
+    b_conns = group.get(b, {}).get("connections", [])
+    new_b_conns = [(other, rel) for (other, rel) in b_conns if other != a]
+    if len(new_b_conns) != len(b_conns):
+        group[b]["connections"] = new_b_conns
+        removed = True
+
+    return removed
+
+
+def forget_people(a: PersonID, b: PersonID) -> bool:
+    """Convenience wrapper to operate on the example `people` mapping."""
+    return forget(people, a, b)
+
+def add_person(group: Dict[PersonID, Dict], pid: PersonID, name: str, age: int, job: Optional[str] = None) -> bool:
+    """Add a new person to the given group. Returns True if added, False if pid already exists.
+
+    Backwards-compatible helper that operates on an explicit group mapping.
+    """
+    if pid in group:
+        return False
+    group[pid] = {
+        "name": name,
+        "age": age,
+        "connections": []
+    }
+    if job is not None:
+        group[pid]["job"] = job
+    return True
+
+
+def add_person_to_group(name: PersonID, age: int, job: Optional[str] = None, relations: Optional[List[Tuple[PersonID, Relation]]] = None, *, reciprocal: bool = True) -> bool:
+    """Add a new person to the global `people` mapping.
+
+    Parameters
+    - name: unique id for the person (used as key in `people`)
+    - age: integer age
+    - job: optional job string
+    - relations: optional list of (other_person_id, relation) tuples to add as
+      connections from the new person to existing people.
+    - reciprocal: if True, when the other person exists in `people`, add a
+      reciprocal connection from that person back to the new person using the
+      same relation string.
+
+    Returns True if the person was added, False if the id already exists.
+    """
+    pid = name
+    if pid in people:
+        return False
+
+    # Add base person
+    people[pid] = {
+        "name": name,
+        "age": age,
+        "connections": []
+    }
+    if job is not None:
+        people[pid]["job"] = job
+
+    # Add relations if provided
+    if relations:
+        for other, rel in relations:
+            # Add the forward connection
+            people[pid]["connections"].append((other, rel))
+
+            # Optionally add reciprocal connection if the other person exists
+            if reciprocal and other in people:
+                other_conns = people[other].get("connections", [])
+                # Only add if an identical tuple doesn't already exist
+                if not any(o == pid and r == rel for o, r in other_conns):
+                    other_conns.append((pid, rel))
+                    people[other]["connections"] = other_conns
+
+    return True
+
+
 if __name__ == "__main__":
     print("Example group:\n")
     pretty_print_group(people)
@@ -112,3 +208,7 @@ if __name__ == "__main__":
     print("Is Jill a friend of Zalika (reciprocal)?", is_connection_reciprocal(people, "Jill", "Zalika", "friend"))
     print("Is John partner with Jill (reciprocal)?", is_connection_reciprocal(people, "John", "Jill", "partner"))
     print("Is Nash landlord of Zalika (reciprocal)?", is_connection_reciprocal(people, "Nash", "Zalika", "landlord"))
+    
+    print(forget_people("Jill", "John"), "connections removed between Jill and John.")
+    print("\nGroup after forgetting Jill and John:\n")
+    pretty_print_group(people)  
