@@ -13,5 +13,5 @@ my_group = [
         {"friend": None, "partner": ["Jill"], "landlord": None, "cousin": ["Nash"], "tenant": None}},
 
     {"name": "Nash", "age": 34, "job": "Chef", "connections": 
-        {"friend": None, "partner": None, "landlord": None, "cousin": ["John"], "tenant": ["Jill"]}}
+        {"friend": None, "partner": None, "landlord": None, "cousin": ["John"], "tenant": ["Zalika"]}}
     ]
