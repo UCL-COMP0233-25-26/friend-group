@@ -1,6 +1,6 @@
 """An example of how to represent a group of acquaintances in Python."""
 
-example_group = {
+group = {
     'Jill': {
         'age': 26,
         'job': 'biologist',
@@ -52,7 +52,7 @@ RELATIONSHIP_MAP = {
 }
 
 
-group = {}
+#group = {}
 
 
 def add_person(name, age, job=None):
@@ -107,6 +107,22 @@ def show_group():
             print("  - No known connections")
     print()
 
+def summary():
+    print("Here's a summary of the group:")
+    max_age = max([p["age"] for p in group.values()]) if group else 0
+    print("The oldest person is " + str(max_age) + " years old.")
+    avg_relationships = sum(len(p["connections"]) for p in group.values()) / len(group) if group else 0
+    print(f"On average, each person has {avg_relationships:.1f} connections.")
+    max_age_with_ge_one_relationship = max((p["age"] for p in group.values() if len(p["connections"]) >= 1), default=0)
+    if max_age_with_ge_one_relationship:
+        print(f"The oldest person with at least one connection is {max_age_with_ge_one_relationship} years old.")
+    else:
+        print("No person has at least one connection.")
+    max_age_with_ge_one_friend = max((p["age"] for p in group.values() if any(c["relationship"] == "friend" for c in p["connections"])), default=0)
+    if max_age_with_ge_one_friend:
+        print(f"The oldest person with at least one friend is {max_age_with_ge_one_friend} years old.")
+    else:
+        print("No person has at least one friend.")
 
 # Interactive command-line interface
 def main():
@@ -130,6 +146,7 @@ Available commands:
   average      Show the average age of the group
   help         Show this help message
   exit         Quit the program
+  summary      Show a summary of the group
 """)
 
         elif command == "add":
@@ -158,6 +175,9 @@ Available commands:
 
         elif command == "average":
             average_age()
+
+        elif command == "summary":
+            summary()
 
         else:
             print("Unknown command. Type 'help' for a list of commands.")
