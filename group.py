@@ -2,7 +2,7 @@
 
 # Your code to go here...
 
-my_group = zenan + zewei + fangping
+
 group = {
     "zenan": {
         "age": 18,
