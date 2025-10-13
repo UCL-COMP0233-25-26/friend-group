@@ -7,17 +7,19 @@ my_group = {
     "Jiageng": {
         "age": 99,
         "job": "Prof",
-    }
-my_group ={
-    "name": "Junying",
-    "age": 22,
-    "job": "Student",  
-     "connections": [
+        "connections": [
+            {"relation": "friend", "name": "Junying"},
+            {"relation": "friend", "name": "Luyuan"}
+        ]
+    },
+    "Junying": {
+        "age": 22,
+        "job": "Student",
+        "connections": [
             {"relation": "friend", "name": "Jiageng"},
             {"relation": "colleague", "name": "Luyuan"}
         ]
-    }
-my_group = {
+    },
     "Luyuan": {
         "age": 22,
         "job": "Student",
@@ -26,4 +28,18 @@ my_group = {
             {"relation": "colleague", "name": "Junying"}
         ]
     }
-  }
+}
+
+print("Group of acquaintances:\n")
+
+for person, info in my_group.items():
+    print(f"{person} ({info['age']}), a {info['job']}.")
+    
+    if "connections" in info and info["connections"]:
+        print("  Connections:")
+        for c in info["connections"]:
+            print(f"    - {c['relation'].capitalize()}: {c['name']}")
+    else:
+        print("  No listed connections.")
+    
+    print()
