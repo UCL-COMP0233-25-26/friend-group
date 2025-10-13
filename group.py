@@ -54,6 +54,30 @@ my_group = {
     }
 }
 
+# Define forget() to remove a connection between two people
+def forget(group, person1, person2, relation=None):
+    if person1 in group and person2 in group:
+        if person2 in group[person1]["connections"]:
+            if relation:
+                group[person1]["connections"][person2].discard(relation)
+                if not group[person1]["connections"][person2]:
+                    del group[person1]["connections"][person2]
+            else:
+                del group[person1]["connections"][person2]
+
+        if person1 in group[person2]["connections"]:
+            if relation:
+                group[person2]["connections"][person1].discard(relation)
+                if not group[person2]["connections"][person1]:
+                    del group[person2]["connections"][person1]
+            else:
+                del group[person2]["connections"][person1]
+
+# Example usage
+forget(my_group, "Jill", "John")
+print(my_group["Jill"]["connections"]) 
+print(my_group["John"]["connections"])
+
 # Define the add_person function
 def add_person(group, name, age=None, job=None, connections=None):
     if name not in group:
