@@ -10,21 +10,21 @@ group = {
         "age": 18,
         "job": "model",
         "connections": {
-            "friend": ["yijunzhi, xinruisu"],
+            "friend": ["yijunzhi", "xinruisu"]
         }
     },
-    "Yijunzhi": {
+    "yijunzhi": {
         "age": 188,
         "job": "security",
         "connections": {
-            "friend": ["xinruisu, chenchen"]
+            "friend": ["xinruisu", "chenchen33"]
         }
     },
     "xinruisu": {
         "age": 18,
         "job": "Writer",
         "connections": {
-            "cousin": ["yijunzhi, chenchen"]
+            "cousin": ["yijunzhi", "chenchen33"]
         }
     }
 }
@@ -78,7 +78,7 @@ if __name__ == "__main__":
     add_person("new_friend", 22, "student", {"friend": ["chenchen33"]})
     print(group["new_friend"])
 
-    forget("Yijunzhi", "xinruisui")
-    print(group["Yijunzhi"])
+    forget("yijunzhi", "xinruisu")
+    print(group["yijunzhi"])
 
 
