@@ -16,6 +16,12 @@ class Person:
             self.connections[relation] = []
         self.connections[relation].append(person)
 
+        # Ensure the reverse connection is added
+        reverse_relation = relation  # Assuming the relation is symmetric
+        if reverse_relation not in person.connections:
+            person.connections[reverse_relation] = []
+        person.connections[reverse_relation].append(self)
+
     def __repr__(self):
         return f"Person(name={self.name}, age={self.age}, job={self.job})"
 
@@ -35,16 +41,15 @@ john.add_connection("cousin", nash)
 nash.add_connection("cousin", john)
 nash.add_connection("landlord", zalika)
 
-# my group
-
-# shangyu = Person()
+shangyu = Person("Shangyu", 22, "student")
 
 zhenggang = Person("Zhenggang", 23, "student")
-# zhenggang.add_connection("classmate", )
 
-# my_group = [zhenggang,]
+my_group = [shangyu,zhenggang]
 
-for person in [jill, zalika, john, nash]:
+zhenggang.add_connection("classmate", shangyu)
+
+for person in [jill, zalika, john, nash, shangyu, zhenggang]:
     print(f"{person.name}'s connections:")
     for relation, people in person.connections.items():
         print(f"  {relation}: {[p.name for p in people]}")
