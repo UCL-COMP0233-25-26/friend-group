@@ -38,5 +38,3 @@ my_group = [
         ],
     },
 ]
-
-# def people_stats(datset):
