@@ -1,42 +1,37 @@
 """An example of how to represent a group of acquaintances in Python."""
 
+def social_net(name,my_group):
+
+    return (my_group[name]["Relationships"])
+
+
 my_group = {
     "Jill":{
         "Age":{26}, 
         "Job": {"Biologist"},
         "Relationships":{
-            "Friend":{
-                ["Zalika"]
-            },
-            "Partner":{
-                ["John"]
-            },
-            "Cousin":{
+            "Friend":
+                ["Zalika"],
+            "Partner":
+                ["John"],
+            "Cousin":
+                [None],
+            "Landlord":
                 [None]
-
-            },
-            "Landlord":{
-                [None]
-            }
-
         },
     }, 
     "Zalika":{
         "Age":{28}, 
         "Job": {"Artist"},
         "Relationships":{
-            "Friend":{
-                ["Jill", "Zalika", "John", "Nash"]
-            },
-            "Partner":{
-                [None]
-            },
-            "Cousin":{
-                [None]
-            }, 
-            "Landlord":{
-                ["Nash"]
-            }                      
+            "Friend":
+                ["Jill", "Zalika", "John", "Nash"],
+            "Partner":
+                [None],
+            "Cousin":
+                [None], 
+            "Landlord":
+                ["Nash"]                     
         },
     },
 
@@ -44,18 +39,14 @@ my_group = {
         "Age":{28}, 
         "Job": {"writer"},
         "Relationships":{
-            "Friend":{
+            "Friend":
+                [None],
+            "Partner":
+                ["Jill"],
+            "Cousin":
+                ["Nash"],
+            "Landlord":
                 [None]
-            },
-            "Partner":{
-                ["Jill"]
-            },
-            "Cousin":{
-                ["Nash"]
-            },
-            "Landlord":{
-                [None]
-            } 
         },
     },
 
@@ -63,19 +54,18 @@ my_group = {
         "Age":{34}, 
         "Job": {"chef"},
         "Relationships":{
-            "Friend":{
-                [None]
-            },
-            "Partner":{
-                ["Jill"]
-            },
-            "Cousin":{
-                ["John"]
-            },
-            "Landlord":{
-                [None]
-            } 
+            "Friend":
+                [None],
+            "Partner":
+                ["Jill"],
+            "Cousin":
+                ["John"],
+            "Landlord":
+                [None] 
         },
     },
 
 }
+
+
+print(social_net("Jill",my_group))
