@@ -29,3 +29,9 @@ group = {
         ]
     }
 }
+
+for name, info in group.items():
+    print(f"{name}（{info['age']}岁, {info['job']}）的关系：")
+    for c in info["connections"]:
+        print(f"  - {c['relation']}：{c['name']}")
+    print()
