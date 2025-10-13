@@ -2,8 +2,8 @@
 """An example of how to represent a group of acquaintances in Python."""
 
 people = {
-    "Jill": {
-        "age": 26,
+    "Kris": {
+        "age": 25,
         "job": "Biologist",
         "connections": {
             "Zalika": "friend",
