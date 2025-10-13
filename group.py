@@ -2,4 +2,13 @@
 
 # Your code to go here...
 
-my_group =
+my_group = {
+    "Jiageng": {
+        "age": 99,
+        "job": "Prof",
+        "connections": [
+            {"relation": "friend", "name": "Jiageng"},
+            {"relation": "colleague", "name": "Junying"}
+        ]
+    }
+}
