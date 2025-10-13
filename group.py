@@ -1,6 +1,7 @@
 """An example of how to represent a group of acquaintances in Python."""
 
 # Your code to go here...
+
 people = {
     "Jill": {
         "age": 26,
@@ -29,4 +30,13 @@ def add_friend(a, b):
 
 def add_partner(a, b):
     people[a]["connections"][b] = "partner"
-    people[b]["connections"][a] = "partner"
+
+### Questions
+#- Does it allow people who have no job?
+#yes, just set the job to None or an empty string.
+
+#- Does it allow people with no connections?
+#yes, just leave the connections list empty.
+
+#- Does it assume that connections are always reciprocal (e.g. if A is B's friend, does Bautomatically consider A a friend too?)
+#no, connections are one-way and reciprocity is not enforced.
