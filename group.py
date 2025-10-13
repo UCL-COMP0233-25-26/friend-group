@@ -1,6 +1,7 @@
 """An example of how to represent a group of acquaintances in Python."""
 
 # Your code to go here...
+
 people = {
     "Jill": {
         "age": 26,
@@ -34,9 +35,12 @@ people = {
 #- Does it assume that connections are always reciprocal (e.g. if A is B's friend, does Bautomatically consider A a friend too?)
 #no, connections are one-way and reciprocity is not enforced.
 
-
 def forget(person1, person2):
-    return
+    """Remove connection between two people, both directions if symmetric."""
+    if person1 in people and person2 in people[person1]["connections"]:
+        del people[person1]["connections"][person2]
+    if person2 in people and person1 in people[person2]["connections"]:
+        del people[person2]["connections"][person1]
 
 def add_person(name, age, job = None, relations = None):
     if name in people:
@@ -54,4 +58,3 @@ def average_age():
         return 0
     total_age = sum(person["age"] for person in people.values())
     return total_age / len(people)
-    
