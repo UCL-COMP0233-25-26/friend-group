@@ -121,3 +121,24 @@ if __name__ == "__main__":
         print(f"\n{name} ({info['age']} years old, {info['job']})")
         for rel, others in info["connections"].items():
             print(f"  {rel}: {others}")
+# -------------------------------------
+# Comprehension expressions section
+# -------------------------------------
+
+max_age = max([info["age"] for info in group.values()])
+print(f"Maximum age in group: {max_age}")
+
+
+avg_relations = sum([len(sum(p["connections"].values(), [])) for p in group.values()]) / len(group)
+print(f"Average number of relations per person: {avg_relations:.2f}")
+
+
+max_age_with_relations = max([p["age"] for p in group.values() if len(p["connections"]) > 0])
+print(f"Max age among people with at least one relation: {max_age_with_relations}")
+
+
+max_age_with_friends = max([
+    p["age"] for p in group.values()
+    if "friend" in p["connections"] and len(p["connections"]["friend"]) > 0
+])
+print(f"Max age among people with at least one friend: {max_age_with_friends}")
