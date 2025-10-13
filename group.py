@@ -36,3 +36,23 @@ my_group = {
         }
     }
 }
+
+def forget(person1, person2):
+    if person2 in my_group[person1]["connections"].get("friend", []):
+        my_group[person1]["connections"]["friend"].remove(person2)
+    if person1 in my_group[person2]["connections"].get("friend", []):
+        my_group[person2]["connections"]["friend"].remove(person1)
+
+
+def add_person(name, age, job, relations):
+    my_group[name] = {
+        "age" = age,
+        "job" = job,
+        "connections" = relations
+    }
+
+def aveerage_age():
+    total = 0
+    for person in my_group:
+        total += total + my_group[person]["age"]
+    return total / len(my_group)
