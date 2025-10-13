@@ -7,5 +7,5 @@ class Group:
     self.__init__(self, **initial_group):
         self.group = initial_group
 
-    self.add_person(self):
-    
+    self.add_person(self,name, age, job):
+
