@@ -32,16 +32,18 @@ def add_connection(person1, person2, relation):
 
 
 
-my_group = {
-    "Logic": {"age": 23, "job": "student", "connections": {}},
-    "Richard": {"age": 24, "job": "student", "connections": {}},
-    "Tom": {"age": 23, "job": None, "connections": {}},
-    "Jerry": {"age": 40, "job": "software engineer", "connections": {}}
-}
+add_person("Jill", 26, "biologist")
+add_person("Zalika", 28, "artist")
+add_person("John", 27, "writer")
+add_person("Nash", 34, "chef")
 
-add_connection("Logic", "Richard", "son")
-add_connection("Richard", "Logic", "father")
-add_connection("Tom", "Jerry", "friend")
+
+add_connection("Jill", "Zalika", "friend")
+add_connection("Jill", "John", "partner")
+add_connection("Zalika", "Jill", "friend")   
+add_connection("John", "Jill", "partner")
+add_connection("Nash", "John", "cousin")
+add_connection("Nash", "Zalika", "landlord")
 
 print(my_group)
 
