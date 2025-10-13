@@ -22,6 +22,39 @@ class Person:
             person.connections[reverse_relation] = []
         person.connections[reverse_relation].append(self)
 
+    def forget(self, other):
+        """Remove all connections between self and other."""
+        for relation, people in list(self.connections.items()):
+            if other in people:
+                people.remove(other)
+                if not people:
+                    del self.connections[relation]
+        for relation, people in list(other.connections.items()):
+            if self in people:
+                people.remove(self)
+                if not people:
+                    del other.connections[relation]
+
+    @staticmethod
+    def add_person(group, name, age, job=None, relations=None):
+        """
+        Add a new person to the group.
+        relations: list of tuples (relation, other_person)
+        """
+        new_person = Person(name, age, job)
+        group.append(new_person)
+        if relations:
+            for relation, other_person in relations:
+                new_person.add_connection(relation, other_person)
+        return new_person
+
+    @staticmethod
+    def average_age(group):
+        """Calculate the average age of the group."""
+        if not group:
+            return 0
+        return sum(person.age for person in group) / len(group)
+
     def __repr__(self):
         return f"Person(name={self.name}, age={self.age}, job={self.job})"
 
@@ -49,7 +82,25 @@ my_group = [shangyu,zhenggang]
 
 zhenggang.add_connection("classmate", shangyu)
 
-for person in [jill, zalika, john, nash, shangyu, zhenggang]:
+# 计算平均年龄
+print("Average age:", Person.average_age(my_group))
+
+for person in my_group:
+    print(f"{person.name}'s connections:")
+    for relation, people in person.connections.items():
+        print(f"  {relation}: {[p.name for p in people]}")
+    print()
+
+# 忘记两个人之间的联系
+zhenggang.forget(shangyu)
+
+# 添加新人
+lihua = Person.add_person(my_group, "LingFeng", 22, "engineer", [("friend", shangyu)])
+
+# 计算平均年龄
+print("Average age:", Person.average_age(my_group))
+
+for person in my_group:
     print(f"{person.name}'s connections:")
     for relation, people in person.connections.items():
         print(f"  {relation}: {[p.name for p in people]}")
