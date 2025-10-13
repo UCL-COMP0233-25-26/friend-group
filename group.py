@@ -4,37 +4,39 @@ my_group = {
             "Jill": {
                 "age": 26,
                 "job": "biologist",
-                "friendships" = {
+                "friendships": {
                     "Zalika": "friend", 
                     "John": "partner"
                     }
-                }
+                },
             
             "Zalika": {
                 "age": 28,
                 "job": "artist",
-                "friendships" = {
+                "friendships": {
                     "Jill": "friend"
                     }
-            }
+            },
 
             "John": {
                 "age": 27,
                 "job": "writer",
-                "friendships" = {
+                "friendships": {
                     "Jill": "partner"
                 }
-            }
+            },
 
             "Nash": {
                 "age": 34,
                 "job": "chef",
-                "friendships" = {
+                "friendships": {
                     "John": "cousin", 
                     "Zalika": "landlord"
                     }
             }
 }
+
+print(my_group)
 
 # It allows people to have no jobs.
 # It allows people to have no connections.
