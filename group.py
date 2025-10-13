@@ -1,5 +1,6 @@
 """An example of how to represent a group of acquaintances in Python."""
 
+# Define an example group
 my_group = {
     "Jill": {
         "name": "Jill",
@@ -18,14 +19,28 @@ my_group = {
         "age": 27,
         "job": ["writer"],
         "connections": {"Jill": {"partner"}}
-    },
-    "Nash": {
-        "name": "Nash",
-        "age": 34,
-        "job": ["chef"],
-        "connections": {"John": {"cousin"}, "Zalika": {"landord"}}
     }
 }
+
+# Define the add_person function
+def add_person(group, name, age=None, job=None, connections=None):
+    if name not in group:
+        group[name] = {
+            "name": name,
+            "age": age,
+            "job": job if job is not None else [],
+            "connections": connections if connections is not None else {}
+        }
+
+# Example usage:
+add_person(
+    my_group,
+    "Alice",
+    age=30,
+    job=["engineer"],
+    connections={"Jill": "colleague", "John": "landlord"}
+)
+print(my_group)
 
 # define average_age() function that calculates the average age of all people in my_group
 def average_age(group):
