@@ -17,6 +17,12 @@ my_group = {
         },
         'occupation' : ['writer'],
         'age' : 27
-    }
-    
+    },
+    'Zalika' : {
+        'exists' : {
+            'friend' : 'Jill'
+        },
+        'occupation' : ['artist'],
+        'age' : 28
+    },
 }
