@@ -7,9 +7,9 @@ my_group = {
         {
             "age": "21",
             "connections": {
-                "Sam":"friend"
-                "Marguerite":"partner"
-                "Emma":"cousin"
+                "Sam":"friend",
+                "Marguerite":"partner",
+                "Emma":"cousin",
             },
             "job":["Student"]
         },
@@ -17,9 +17,9 @@ my_group = {
             {
                 "age": "21",
                 "connections": {
-                    "Camilo":"friend"
-                    "Emma":"partner"
-                    "Marguerite":"landlord"
+                    "Camilo":"friend",
+                    "Emma":"partner",
+                    "Marguerite":"landlord",
                 },
                 "job":["Student"],
             },
@@ -27,8 +27,8 @@ my_group = {
             {
                 "age": "21",
                 "connections": {
-                    "Camilo":"cousin"
-                    "Sam":"partner"
+                    "Camilo":"cousin",
+                    "Sam":"partner",
                 },
                 "job":[],
             },
@@ -36,9 +36,9 @@ my_group = {
         {
             "age": "21",
             "connections": {
-                "Sam":"tenant"
-                "Camilo":"partner"
-                "Emma":"cousin"
+                "Sam":"tenant",
+                "Camilo":"partner",
+                "Emma":"cousin",
             },
             "job":["Student"]
         }
