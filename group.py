@@ -6,13 +6,13 @@ people = {
         "age": 26,
         "job": "Biologist",
         "connections": {
-            "Zalika": "friend",
+            "Felix": "friend",
             "John": "partner"
         }
     },
-    "Zalika": {
-        "age": 28,
-        "job": "Artist",
+    "Felix": {
+        "age": 22,
+        "job": "Student",
         "connections": {
             "Jill": "friend"
         }
