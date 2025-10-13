@@ -29,12 +29,16 @@ my_group = {
     
 }
 
-print(my_group["XingyuLiu"]["job"])
-for name, info in my_group.items():
-    print(f"{name} is {info['age']} years old and works as {info['job']}.")
+for person in my_group:
+    print(person)
+max_age = max(person["age"] for person in my_group.values())
+print("The oldest person:", max_age)
 
-for name, info in my_group.items():
-    print(f"{name}'s connections:")
-    for relation, people in info["connections"].items():
-        print(f"  {relation}: {', '.join(people)}")
+average_number_of_connections = sum(len(person["connections"]) for person in my_group.values()) / len(my_group)
+print("The average number of connections:" , average_number_of_connections)
 
+max_age_with_relation = max(person["age"] for person in my_group.values() if "partner" in person["connections"])
+print("The oldest person with at least one partner:", max_age_with_relation)
+
+max_age_with_friend = max(person["age"] for person in my_group.values() if "friend" in person["connections"])
+print("The oldest person with at least one friend:", max_age_with_friend)
