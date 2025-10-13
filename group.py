@@ -1,5 +1,43 @@
+
 """An example of how to represent a group of acquaintances in Python."""
 
-# Your code to go here...
+people = {
+    "Kris": {
+        "age": 25,
+        "job": "Biologist",
+        "connections": {
+            "Felix": "friend",
+            "John": "partner"
+        }
+    },
+    "Felix": {
+        "age": 22,
+        "job": "Student",
+        "connections": {
+            "Jill": "friend"
+        }
+    },
+    "John": {
+        "age": 27,
+        "job": "Writer",
+        "connections": {
+            "Jill": "partner"
+        }
+    },
+    "Nash": {
+        "age": 34,
+        "job": "Chef",
+        "connections": {
+            "John": "cousin",
+            "Zalika": "landlord"
+        }
+    }
+}
 
-my_group =
+
+for name, info in people.items():
+    print(f"{name} ({info['age']} yrs, {info['job']}) knows:")
+    for connection, relation in info["connections"].items():
+        print(f"  - {connection} as {relation}")
+    print()
+
