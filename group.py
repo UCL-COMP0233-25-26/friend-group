@@ -10,6 +10,13 @@ my_group = {
         },
         'occupation' : ['biologist'],
         'age' : 26
+    },
+    'John' : {
+        'exists' : {
+            'partner' : 'Jill'
+        },
+        'occupation' : ['writer'],
+        'age' : 27
     }
-
+    
 }
