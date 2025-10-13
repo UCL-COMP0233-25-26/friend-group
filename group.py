@@ -6,7 +6,9 @@ my_group = {
     'Jill' : {
         'connections' : {
             'friends' : ['Zalika'],
-            'partner' : ['John']
+            'partner' : ['John'],
+            'cousins' : [],
+            'landlord_tenant' : []
         },
         'occupation' : ['biologist'],
         'age' : 26
@@ -14,7 +16,9 @@ my_group = {
     'John' : {
         'connections' : {
             'friends': [],
-            'partner' : ['Jill']
+            'partner' : ['Jill'],
+            'cousins' : [],
+            'landlord_tenant' : []
         },
         'occupation' : ['writer'],
         'age' : 27
@@ -22,10 +26,22 @@ my_group = {
     'Zalika' : {
         'connections' : {
             'friends' : ['Jill'],
-            'partner' : []
+            'partner' : [],
+            'cousins' : [],
+            'landlord_tenant' : []
 
         },
         'occupation' : ['artist'],
         'age' : 28
+    },
+    'Nash' : {
+        'connections' : {
+            'friends' : [],
+            'partner' : [],
+            'cousins' : ['John'],
+            'landlord_tenant' : ['Zalika']        
+        },
+        'occupation' : ['chef']
+        'age' : 34
     },
 }
