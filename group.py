@@ -36,4 +36,27 @@ my_group = {
     }
 }
 
+def forget(person1, person2):
+    """Remove the connection between two people."""
+    if person2 in my_group[person1]["connections"]:
+        del my_group[person1]["connections"][person2]
+    if person1 in my_group[person2]["connections"]:
+        del my_group[person2]["connections"][person1]
+
+
+def add_person(name, age, job, relations=None):
+    """Add a new person with given characteristics."""
+    if relations is None:
+        relations = {}
+    my_group[name] = {
+        "age": age,
+        "job": job,
+        "connections": relations
+    }
+
+
+def average_age():
+    """Calculate and return the average age in the group."""
+    total_age = sum(person["age"] for person in my_group.values())
+    return total_age / len(my_group)
 
