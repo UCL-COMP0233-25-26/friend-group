@@ -15,6 +15,6 @@ class Group:
 
 
 
-
+## the plan
 # classwork_grp = Group(initial_group)
 # classwork_grp.add_person(name,age,job)
