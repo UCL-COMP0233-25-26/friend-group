@@ -32,7 +32,7 @@ my_group = {
 for person in my_group:
     print(person)
 max_age = max(person["age"] for person in my_group.values())
-print("The oldest person:", max_age)
+print(f"The oldest person: {max_age}.")
 
 average_number_of_connections = sum(len(person["connections"]) for person in my_group.values()) / len(my_group)
 print("The average number of connections:" , average_number_of_connections)
