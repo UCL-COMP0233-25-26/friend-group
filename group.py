@@ -41,7 +41,15 @@ my_group = {
             'cousins' : ['John'],
             'landlord_tenant' : ['Zalika']        
         },
-        'occupation' : ['chef']
+        'occupation' : ['chef'],
         'age' : 34
     },
 }
+
+def info_update_relationship(group_name, person_1, person_2, relationship_type):
+    group_name[person_1]['connections'][relationship_type].append(person_2)
+    group_name[person_2]['connections'][relationship_type].append(person_1)
+    return None
+
+info_update_relationship(my_group, 'Jill', 'Nash', 'friends')
+print(my_group)
