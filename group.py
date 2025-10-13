@@ -1,20 +1,50 @@
 """An example of how to represent a group of acquaintances in Python."""
 
 
-initial_group = dict{}
+initial_group = {
+    "Jill": {
+        "age": 26, 
+        "job": "biologist", 
+        "connections": {
+            "Zalika": "friend", 
+            "John": "partner"
+            }},
+    "Zalika": {
+        "age": 28,
+        "job": "artist",
+        "connections": {
+            "Jill": "friend"}},        
+    "John": {
+        "age": 27,
+        "job": "writer",
+        "connections": {
+            "Jill": "partner",
+            "Nash": "landlord"}},
+    "Nash": {
+        "age": 34,
+        "job": "chef",
+        "connections": {
+            "John": "cousin",
+            "Zalika": "tenant"}}}
 
 class Group:
-    self.__init__(self, **initial_group):
-        self.group = initial_group
+    def __init__(self, initial_group):
+        self.group = initial_group # sets up initial state
+    
+    def add_person(self, name, age, job):
+        self.group[name] = {
+            "age": age,
+            "job": job,
+            "connections": {}
+        }
+    def add_connection(self, name1, name2, relationship):
+        self.group[name1]["connections"][name2] = relationship
 
-    self.add_person(self,name, age, job):
 
-    self.add_connection(self, name1, name2, connection):
-        connection_type = {}
+my_group = Group(initial_group)
 
 
-
-
-## the plan
-# classwork_grp = Group(initial_group)
-# classwork_grp.add_person(name,age,job)
+## Test add_person and add_connection
+my_group.add_person("Bob", 22, "PhD Student")
+my_group.add_connection("Bob","Jill", "Teacher")
+print(my_group.group)
