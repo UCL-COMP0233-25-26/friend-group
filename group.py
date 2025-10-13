@@ -2,4 +2,14 @@
 
 # Your code to go here...
 
-my_group =
+my_group = {
+    'Jill' : {
+        'exists' : {
+            'friend' : 'Zalika'
+            'partner' : 'John'
+        },
+        'occupation' : ['biologist'],
+        'age' : 26
+    }
+
+}
