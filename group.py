@@ -9,23 +9,18 @@ my_group = {
     'Nash': {}
 }
 
-my_group_list = ['Jill', 
-    'Zalika',
-    'John',
-    'Nash']
-
 my_group['Jill'] = {
     'name': 'Jill',
     'age': 26,
     'job': 'biologist',
-    'connections': [my_group_list['Zalika'], my_group['John']]
+    'connections': []
 }
 
 my_group['Zalika'] = {
     'name': 'Zalika',
     'age': 28,
     'job': 'artist',
-    'connections': [my_group['Jill']]
+    'connections': []
 }
 
 my_group['John'] = {
@@ -41,5 +36,10 @@ my_group['Nash'] = {
     'job': 'chef',
     'connections': [my_group['John'], my_group['Zalika']]
 }
+
+my_group['Jill']['connections'] = [my_group['Zalika'], my_group['John']]
+my_group['Zalika']['connections'] = [my_group['Jill']]
+my_group['John']['connections'] = [my_group['John']]
+my_group['Nash']['connections'] = [my_group['John'], my_group['Zalika']]
 
 print(f'my group: {my_group}')
