@@ -31,3 +31,5 @@ friend_group = {
 }
 
 print(friend_group)
+
+
