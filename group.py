@@ -4,23 +4,26 @@
 
 my_group = {
     'Jill' : {
-        'exists' : {
-            'friend' : 'Zalika'
-            'partner' : 'John'
+        'connections' : {
+            'friends' : ['Zalika'],
+            'partner' : ['John']
         },
         'occupation' : ['biologist'],
         'age' : 26
     },
     'John' : {
-        'exists' : {
-            'partner' : 'Jill'
+        'connections' : {
+            'friends': [],
+            'partner' : ['Jill']
         },
         'occupation' : ['writer'],
         'age' : 27
     },
     'Zalika' : {
-        'exists' : {
-            'friend' : 'Jill'
+        'connections' : {
+            'friends' : ['Jill'],
+            'partner' : []
+
         },
         'occupation' : ['artist'],
         'age' : 28
