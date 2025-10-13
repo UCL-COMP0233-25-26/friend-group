@@ -58,3 +58,15 @@ def average_age():
         return 0
     total_age = sum(person["age"] for person in people.values())
     return total_age / len(people)
+
+maximum_age = max(person["age"] for person in people.values()) if people else 0
+print(f"Maximum age in group: {maximum_age}")
+
+avg_relations = sum(len(person["connections"]) for person in people.values()) / len(people) if people else 0
+print(f"Average number of relations: {avg_relations:.2f}")
+
+maximum_age_relations = max((person["age"] for person in people.values() if person["connections"]),default=None)
+print(f"Maximum age of people that have at least one relation: {maximum_age_relations}")
+
+maximum_age_friends = max((person["age"] for person in people.values() if "friend" in person["connections"].values()), default=None)
+print(f"Maximum age of people that have at least one friend: {maximum_age_friends}")
