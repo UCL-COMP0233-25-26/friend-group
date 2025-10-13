@@ -91,13 +91,10 @@ for person in my_group:
         print(f"  {relation}: {[p.name for p in people]}")
     print()
 
-# 忘记两个人之间的联系
 zhenggang.forget(shangyu)
 
-# 添加新人
 lihua = Person.add_person(my_group, "LingFeng", 22, "engineer", [("friend", shangyu)])
 
-# 计算平均年龄
 print("Average age:", Person.average_age(my_group))
 
 for person in my_group:
@@ -105,3 +102,20 @@ for person in my_group:
     for relation, people in person.connections.items():
         print(f"  {relation}: {[p.name for p in people]}")
     print()
+
+print("Maximum age in group:", max([person.age for person in my_group]))
+
+mean_relations = sum([len(person.connections) for person in my_group]) / len(my_group) if my_group else 0
+print("Average number of relations:", mean_relations)
+
+members_with_relations = [person.age for person in my_group if len(person.connections) > 0]
+if members_with_relations:
+    print("Maximum age among people with at least one relation:", max(members_with_relations))
+else:
+    print("No members with relations.")
+
+members_with_friends = [person.age for person in my_group if "friend" in person.connections and len(person.connections["friend"]) > 0]
+if members_with_friends:
+    print("Maximum age among people with at least one friend:", max(members_with_friends))
+else:
+    print("No members with friends.")
