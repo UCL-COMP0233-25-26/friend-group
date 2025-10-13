@@ -2,6 +2,17 @@
 
 # Your code to go here...
 
+
+my_group ={
+    "name": "Junying",
+    "age": 22,
+    "job": "Student",  
+     "connections": [
+            {"relation": "friend", "name": "Jiageng"},
+            {"relation": "colleague", "name": "Luyuan"}
+        ]
+}
+
 my_group = {
     "Luyuan": {
         "age": 22,
@@ -12,3 +23,4 @@ my_group = {
         ]
     }
 }
+
