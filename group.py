@@ -40,3 +40,25 @@ def add_partner(a, b):
 
 #- Does it assume that connections are always reciprocal (e.g. if A is B's friend, does Bautomatically consider A a friend too?)
 #no, connections are one-way and reciprocity is not enforced.
+
+def forget(person1, person2):
+    """Remove connection between two people, both directions if symmetric."""
+    if person1 in people and person2 in people[person1]["connections"]:
+        del people[person1]["connections"][person2]
+    if person2 in people and person1 in people[person2]["connections"]:
+        del people[person2]["connections"][person1]
+
+def add_person(name, age, job, relations=None):
+    """Add a new person with given info and optional relationships."""
+    if name in people:
+        print(f"{name} already exists.")
+        return
+    people[name] = {"age": age, "job": job, "connections": {}}
+    if relations:
+        for other, relation in relations.items():
+            add_relation(name, other, relation)
+
+def average_age():
+    """Return the average age of all people."""
+    ages = [info["age"] for info in people.values() if info["age"] is not None]
+    return sum(ages) / len(ages) if ages else 0
