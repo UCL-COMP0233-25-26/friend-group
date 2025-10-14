@@ -40,4 +40,31 @@ john = Person('John', 27, 'writer', 'he', john_relationships)
 nash = Person('Nash', 34, 'chef', 'he', nash_relationships)
 
 my_group = Group([jill, zalika, john, nash])
-print(my_group)
+print(my_group)                                 
+
+# Jill is 26, a biologist and she is Zalika's friend and she is John's partner
+# Zalika is 28, an artist and she is Jill's friend
+# John is 27, a writer and he is Jill's partner
+# Nash is 34, a chef and he is John's cousin and he is Zalika's landlord
+
+people = my_group.people
+
+max_age_in_group = max(p.age for p in people)
+print(f"The maximum age of people in the group: {max_age_in_group}") 
+# The maximum age of people in the group: 34
+
+total_people = len(my_group.people)
+total_number_of_relations = sum(len(p.relationships) for p in people)
+mean_number_of_relations = total_people / total_number_of_relations
+print(f"The average (mean) number of relations among members of the group: {mean_number_of_relations}") 
+# The average (mean) number of relations among members of the group: 0.6666666666666666
+
+all_people_with_at_least_one_relation = [p for p in people if len(p.relationships) > 0]
+maximum_age_of_people_with_at_least_one_relation = max(p.age for p in all_people_with_at_least_one_relation)
+print(f"The maximum age of people in the group that have at least one relation: {maximum_age_of_people_with_at_least_one_relation}") 
+# The maximum age of people in the group that have at least one relation: 34
+
+all_people_with_at_least_one_friend = [p for p in people if any(r for r in p.relationships if r.relation == "friend" )]
+maximum_age_of_people_with_at_least_one_friend = max(p.age for p in all_people_with_at_least_one_friend)
+print(f"The maximum age of people in the group that have at least one friend: {maximum_age_of_people_with_at_least_one_friend}")
+# The maximum age of people in the group that have at least one friend: 28)
