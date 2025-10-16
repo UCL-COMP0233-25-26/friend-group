@@ -1,0 +1,1 @@
+{"Jill": {"Age": 26, "Job": "biologist", "connections": {"friend": "Zalika", "partner": "John"}}, "Zalika": {"Age": 28, "Job": "artist", "connections": {"friend": "Jill"}}, "John": {"Age": 27, "Job": "writer", "connections": {"friend": "Zalika", "partner": "Jill"}}, "Nash": {"Age": 34, "Job": "Chef", "connections": {"Cousin": "John", "landlord": "Zalika"}}}
