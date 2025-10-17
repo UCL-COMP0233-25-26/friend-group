@@ -54,6 +54,26 @@ my_group = {
     }
 }
 
+# Issue 8
+# Use comprehension expressions to do the following:
+# the maximum age of people in the group
+max_age = [max(person["age"] for person in my_group.values())]
+print(max_age)
+
+# the average (mean) number of relations among members of the group
+avg_relations = [sum(len(person["connections"]) for person in my_group.values()) /sum(1 for person in my_group)]
+print(avg_relations)
+
+# the maximum age of people in the group that have at least one relation
+max_age_with_relation = [max(person["age"] for person in my_group.values() if len(person['connections']) > 0)]
+print(max_age_with_relation)
+
+# the maximum age of people in the group that have at least one friend
+max_age_with_friend = [max(person["age"] for person in my_group.values() if {"friend"} in person['connections'].values())]
+print(max_age_with_friend)
+
+
+# Issue 7
 # Define forget() to remove a connection between two people
 def forget(group, person1, person2, relation=None):
     if person1 in group and person2 in group:
