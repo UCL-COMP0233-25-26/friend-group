@@ -1,28 +1,17 @@
-# A group of friends
+# This is for week4 preparation #10
 
-We will use this repository to see different ways of representing a group of
-friends and acquaintances in Python.
+### Answers UCL-COMP0233-25-26/RSE-Classwork#10
 
-# The setting
+This exercise will look at how to read data from an online source (web service), explore and and process it.
 
-Work with a partner to design a data structure to represent a group of
-acquaintances using dictionaries and lists.
-- Each person in the group has a name.
-- Each person in the group has an age.
-- Each person in the group can have a job.
-- Each person can be connected to others in different ways, such as "friend", "granddaughter", "colleague" etc.
-
-Think about how you want to represent the various types of information and the connections between them.
-
-# Part 1
-Create an example instance, in an editor or a notebook, of a structure for this group:
-- Jill is 26, a biologist and she is Zalika's friend and John's partner.
-- Zalika is 28, an artist, and Jill's friend
-- John is 27, a writer, and Jill's partner.
-- Nash is 34, a chef, John's cousin and Zalika's landlord.
-
-Some things you may wish to consider in your model:
-- Does it allow people who have no job?
-- Does it allow people with no connections?
-- Does it assume that connections are always reciprocal (e.g. if A is B's friend, does B
-automatically consider A a friend too?)
+1. Write down what time it is.
+2. Fork the earthquakes repository and clone it on your computer.
+3. Read the description of the exercise in the README file.
+4. Start by getting and exploring the data (step 1), then complete the code to process it (step 2).
+5. When you are happy with your solution (or want some feedback!):
+    1) Push your new code to your own fork.
+    2) On GitHub, open a pull request from your fork to the original repository.
+    3) In the description, include the text Answers UCL-COMP0233-25-26/RSE-Classwork#10. This will list your PR to this issue.
+    4) On the PR text, comment on what you found difficult or interesting, or something you learned. If you have finished the exercise, also mention the answers you found (e.g. "The maximum magnitude is 3 and it occurred at coordinates (4.0, -3.8)."
+6. Choose one of the other pull requests listed on this issue, and leave a review. Comment on things you find interesting or don't understand, any problems you think you spot, good solutions or potential improvements.
+7. fill in the short feedback form on Moodle about how long it took you to solve this exercise.
