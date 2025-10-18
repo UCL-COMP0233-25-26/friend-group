@@ -38,13 +38,13 @@ class Group:
             "connections": {}
         }
     def add_connection(self, name1, name2, relationship):
-        self.group[name1]["connections"][name2] = relationship
+        self.group[name1]["connections"][name2] = relationship # this currently only works for one-way connections
 
 
 my_group = Group(initial_group)
 
 
 ## Test add_person and add_connection
-my_group.add_person("Bob", 22, "PhD Student")
+my_group.add_person("Bob", 22, None)
 my_group.add_connection("Bob","Jill", "Teacher")
 print(my_group.group)
