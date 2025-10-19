@@ -53,3 +53,7 @@ def info_update_relationship(group_name, person_1, person_2, relationship_type):
 
 info_update_relationship(my_group, 'Jill', 'Nash', 'friends')
 print(my_group)
+
+ages = [my_group[person]['age'] for person in my_group]
+max_age = max(ages)
+max_age
