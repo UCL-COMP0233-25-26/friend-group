@@ -81,4 +81,22 @@ if __name__ == "__main__":
     forget("yijunzhi", "xinruisu")
     print(group["yijunzhi"])
 
+#max age
+max_age = max([person["age"] for person in group.values()])
+print("Maximum age:", max_age)
 
+#average (mean) number of relations
+avg_relations = sum(len(p["connections"]) for p in group.values()) / len(group)
+print("Average number of relation types per person:", avg_relations)
+
+#the maximum age of people in the group that have at least one relation
+max_age_with_relation = max(
+    [p["age"] for p in group.values() if len(p["connections"]) > 0]
+)
+print("Max age (has at least one relation):", max_age_with_relation)
+
+ #the maximum age of people in the group that have at least one friend
+max_age_with_friend = max(
+    [p["age"] for p in group.values() if "friend" in p["connections"]]
+)
+print("Max age (has at least one friend):", max_age_with_friend)
