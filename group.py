@@ -70,3 +70,7 @@ print(f'The average number of relations is {mean_relations}')
 ages_with_relations = [my_group[person]['age'] for person in my_group if sum(len(x) for x in my_group[person]['connections'].values()) >= 1]
 max_age_with_relations = max(ages_with_relations)
 print(f'The oldest person with at least one relation is {max_age_with_relations} years old.')
+
+ages_with_friends = [my_group[person]['connections']['age'] for person in my_group if sum(len(x) for x in my_group[person]['connections']['friends']) >= 1]
+max_age_with_friends = max(ages_with)_friends)
+print(f'The oldest person with at least one friends is {max_age_with_friends} years old.')
