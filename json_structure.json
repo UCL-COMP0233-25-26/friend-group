@@ -1,0 +1,66 @@
+[
+    {
+        "name": "Jill",
+        "age": 26,
+        "job": "biologist",
+        "connections": {
+            "friend": [
+                "Zalika"
+            ],
+            "partner": [
+                "John"
+            ],
+            "landlord": null,
+            "cousin": null,
+            "tenant": null
+        }
+    },
+    {
+        "name": "Zalika",
+        "age": 28,
+        "job": "artist",
+        "connections": {
+            "friend": [
+                "Jill"
+            ],
+            "partner": null,
+            "landlord": [
+                "Nash"
+            ],
+            "cousin": null,
+            "tenant": null
+        }
+    },
+    {
+        "name": "John",
+        "age": 27,
+        "job": "writer",
+        "connections": {
+            "friend": null,
+            "partner": [
+                "Jill"
+            ],
+            "landlord": null,
+            "cousin": [
+                "Nash"
+            ],
+            "tenant": null
+        }
+    },
+    {
+        "name": "Nash",
+        "age": 34,
+        "job": "Chef",
+        "connections": {
+            "friend": null,
+            "partner": null,
+            "landlord": null,
+            "cousin": [
+                "John"
+            ],
+            "tenant": [
+                "Zalika"
+            ]
+        }
+    }
+]

@@ -1,4 +1,7 @@
+import json   # make sure this is at the top!
+
 """An example of how to represent a group of acquaintances in Python."""
+
 
 # Your code to go here...
 
@@ -15,3 +18,15 @@ my_group = [
     {"name": "Nash", "age": 34, "job": "Chef", "connections": 
         {"friend": None, "partner": None, "landlord": None, "cousin": ["John"], "tenant": ["Zalika"]}}
     ]
+
+
+# Save the structure to a file
+with open('json_structure.json', 'w') as f:
+    json.dump(my_group, f, indent=4)
+
+# Load the structure back
+with open('json_structure.json', 'r') as f:
+    loaded_json = json.load(f)   # ← use json.load, not f.read()
+
+# Print the loaded data
+print(loaded_json)
