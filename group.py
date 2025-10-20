@@ -33,6 +33,4 @@ mygroup = {
         }
     }
 }
-@szaaaaaa
-Comment
 
