@@ -1,4 +1,5 @@
 """An example of how to represent a group of acquaintances in Python."""
+import json
 
 def forget(person1, person2):
     if person1 in my_group:
@@ -75,6 +76,21 @@ my_group = {
 print("Group data:", my_group)
 print("Average age:", average_age())
 comprehension_expressions()
+
+# Save the group to a JSON file
+with open("my_group.json", "w") as file:
+    json.dump(my_group, file, indent=4)
+print("Group saved to 'my_group.json'.")
+
+# Load the group back from the JSON file
+with open("my_group.json", "r") as file:
+    loaded_group = json.load(file)
+
+print("\nGroup loaded from file:", loaded_group)
+
+# Check if the loaded data is the same as the original
+is_identical = my_group == loaded_group
+print("\nIs loaded group identical to the original?", is_identical)
 
 # It allows people to have no jobs.
 # It allows people to have no connections.
