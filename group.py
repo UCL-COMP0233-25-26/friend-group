@@ -6,6 +6,8 @@ def forget(person1, person2):
             my_group[person1]["friendships"].pop(person2, None)
 
 def add_person(name, age, job, relations):
+    if relations is None:
+        relations = {}
     my_group[name] = {
         "age": age,
         "job": job,
@@ -16,8 +18,23 @@ def average_age():
     total_age = 0
     for person in my_group.values():
         total_age += person ["age"]
-        average_age = total_age / len(my_group)
-    return average_age
+    return total_age / len(my_group) if my_group else 0
+
+def comprehension_expressions():
+    # maximum age
+    max_age = max(person["age"] for person in my_group.values())
+    print("Maximum age:", max_age)
+
+    # average number of relations among members of the group
+    total_relations = sum(len(person["friendships"]) for person in my_group.values())
+    avg_relations = total_relations / len(my_group) if my_group else 0
+    print("Average number of relations:", avg_relations)
+
+    # maximum age of people in the group that have at least one relation
+    people_with_relations = [person["age"] for person in my_group.values() if person["friendships"]]
+    max_age_relation = max(people_with_relations) if people_with_relations else 0
+    print("Maximum age of people who have at least one relation:", max_age_relation)
+
 
 my_group = {
             "Jill": {
@@ -55,7 +72,9 @@ my_group = {
             }
 }
 
-print(my_group)
+print("Group data:", my_group)
+print("Average age:", average_age())
+comprehension_expressions()
 
 # It allows people to have no jobs.
 # It allows people to have no connections.
