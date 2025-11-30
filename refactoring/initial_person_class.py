@@ -16,7 +16,10 @@ class Person:
 
     def forget(self, person):
         """Removes any connections to a person"""
-        pass
+        # Remove this person's connection to the other
+        self.connections.pop(person, None)
+        # Remove the reverse connection, if it still exists
+        person.connections.pop(self, None)
 
 
 def average_age(group):
@@ -28,10 +31,20 @@ def average_age(group):
 if __name__ == "__main__":
     # ...then create the group members one by one...
     jill = Person("Jill", 26, "biologist")
+    zalika = Person("zalika", 28, "teacher")
+    john = Person("john", 34, "chef")
+    nash = Person("nash", 27, "artist")
 
     # ...then add the connections one by one...
     # Note: this will fail from here if the person objects aren't created
     jill.add_connection(zalika, "friend")
+    zalika.add_connection(jill, "friend")
+    
+    zalika.add_connection(nash, "partner")
+    nash.add_connection(zalika, "partner")
+
+    john.add_connection(nash, "sibling")
+    nash.add_connection(john, "sibling")
 
     # ... then forget Nash and John's connection
     nash.forget(john)
